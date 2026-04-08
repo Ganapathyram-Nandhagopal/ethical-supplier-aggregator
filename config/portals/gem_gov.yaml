@@ -1,0 +1,19 @@
+portal_name: "GeM Government Portal"
+base_url: "https://gem.gov.in"
+robots_txt_verified: true
+
+selectors:
+  listing_container: "div.seller-card"
+  company_name:      "h2.seller-name"
+  contact_person:    "span.contact-name"
+  public_phone:      "span.phone-number"
+  industry:          "div.category-tag"
+  next_page_button:  "a.pagination-next"
+
+field_cleanup:
+  public_phone:
+    strip_chars: " ()-"
+    regex_validate: "^[6-9]\\d{9}$"
+  company_name:
+    strip_whitespace: true
+    max_length: 200
